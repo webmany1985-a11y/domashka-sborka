@@ -1,0 +1,110 @@
+# Сборка «Домашки» в облаке GitHub Actions.
+#
+# Репозиторий публичный — минуты Actions бесплатны. Код приложения здесь,
+# ключ подписи — только в секретах (в исходниках его нет).
+#
+# Запуск: вручную (workflow_dispatch) или на push в main.
+# Результат: APK в артефактах запуска и в выпуске GitHub.
+
+name: Сборка Домашки
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'core/**'
+      - 'gradle/**'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - '.github/workflows/sborka.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sborka:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Номер сборки: run_number + смещение 120, потому что на телефоне уже
+      # стоит сборка 120. Без смещения телефон счёл бы новую версию старее
+      # и не поставил бы обновление.
+      - name: Номер сборки
+        id: nomer
+        run: |
+          N=$(( ${{ github.run_number }} + 120 ))
+          echo "nomer=$N" >> "$GITHUB_OUTPUT"
+          echo "Сборка №$N (run_number ${{ github.run_number }} + 120)"
+
+      - name: Тесты
+        run: ./gradlew --no-daemon :core:test :app:testDebugUnitTest -PnomerSborki=${{ steps.nomer.outputs.nomer }}
+
+      - name: Ключ подписи из секретов
+        env:
+          KLYUCH: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KLYUCH_PAROL: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KLYUCH_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KLYUCH_PAROL_KLYUCHA: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KLYUCH" ]; then
+            echo "::error::Секрет ANDROID_KEYSTORE_BASE64 не задан — без ключа APK не встанет обновлением."
+            exit 1
+          fi
+          mkdir -p "$HOME/.android"
+          printf '%s' "$KLYUCH" | base64 -d > "$HOME/.android/domashka-release.jks"
+          keytool -list -keystore "$HOME/.android/domashka-release.jks" -storepass "$KLYUCH_PAROL" >/dev/null
+          echo "ANDROID_KEYSTORE_PATH=$HOME/.android/domashka-release.jks" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$KLYUCH_PAROL" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=$KLYUCH_ALIAS" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=${KLYUCH_PAROL_KLYUCHA:-$KLYUCH_PAROL}" >> "$GITHUB_ENV"
+
+      - name: Адрес раздачи (необязательно)
+        env:
+          BAZA: ${{ secrets.DOMASHKA_UPDATE_BASE }}
+        run: |
+          if [ -n "$BAZA" ]; then
+            echo "DOMASHKA_UPDATE_BASE=$BAZA" >> "$GITHUB_ENV"
+            echo "Адрес обновления задан."
+          else
+            echo "Секрет DOMASHKA_UPDATE_BASE не задан — обновление только через GitHub."
+          fi
+
+      - name: Сборка APK
+        run: ./gradlew --no-daemon :app:assembleRelease -PnomerSborki=${{ steps.nomer.outputs.nomer }}
+
+      - name: Переименовать с номером сборки
+        run: |
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          cp "$apk" "domashka-${{ steps.nomer.outputs.nomer }}.apk"
+          ls -l "domashka-${{ steps.nomer.outputs.nomer }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          retention-days: 7
+          name: domashka-${{ steps.nomer.outputs.nomer }}
+          path: |
+            domashka-${{ steps.nomer.outputs.nomer }}.apk
+            core/build/reports/tests/
+            app/build/reports/tests/
+          if-no-files-found: ignore
+
+      - name: Выпуск GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "domashka-${{ steps.nomer.outputs.nomer }}" \
+            "domashka-${{ steps.nomer.outputs.nomer }}.apk" \
+            --title "Домашка, сборка ${{ steps.nomer.outputs.nomer }}" \
+            --notes "Сборка из коммита ${{ github.sha }}"

@@ -1,0 +1,67 @@
+{
+ "data": [
+  {
+   "id": "google/gemma-4-26b-a4b-it:free",
+   "architecture": {
+    "input_modalities": [
+     "image",
+     "text",
+     "video"
+    ]
+   },
+   "supported_parameters": [
+    "include_reasoning",
+    "max_tokens",
+    "reasoning",
+    "response_format",
+    "seed",
+    "temperature",
+    "tool_choice",
+    "tools",
+    "top_p"
+   ]
+  },
+  {
+   "id": "apodex/apodex-1.1-mini:free",
+   "architecture": {
+    "input_modalities": [
+     "text"
+    ]
+   },
+   "supported_parameters": [
+    "frequency_penalty",
+    "include_reasoning",
+    "max_tokens",
+    "presence_penalty",
+    "reasoning",
+    "repetition_penalty",
+    "response_format",
+    "seed",
+    "stop",
+    "structured_outputs",
+    "temperature",
+    "tool_choice",
+    "tools",
+    "top_k",
+    "top_p"
+   ]
+  },
+  {
+   "id": "nvidia/nemotron-3.5-content-safety:free",
+   "architecture": {
+    "input_modalities": [
+     "text",
+     "image"
+    ]
+   },
+   "supported_parameters": [
+    "include_reasoning",
+    "max_tokens",
+    "reasoning",
+    "seed",
+    "temperature",
+    "top_p"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0">
+ <description><title-info><author><first-name>Ніна</first-name><last-name>Вясёлая</last-name></author>
+ <book-title>Вясёлы дзень</book-title></title-info></description>
+ <body><section><title><p>Раніца</p></title>
+ <p>Сёння ў школе будзе ўрок чытання. Дзеці ўважліва слухаюць настаўніцу і чытаюць верш пра вясну.</p>
+ <p>Ляціць над полем жаўрук, і ўсім вакол прыемна чуць яго гучную песню.</p>
+ </section></body></FictionBook>

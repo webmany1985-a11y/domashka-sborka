@@ -1,0 +1,1 @@
+{"id":"gen-1","model":"google/gemma-4-26b-a4b-it:free","choices":[{"finish_reason":"stop","message":{"role":"assistant","content":"Красный"}}],"usage":{"prompt_tokens":280,"completion_tokens":3}}

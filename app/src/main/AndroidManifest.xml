@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        Чтение дневника для JARVIS (поставщик DiaryContentProvider, только
+        чтение). protectionLevel normal, а не signature: JARVIS и «Домашка»
+        подписаны разными ключами. Normal выдаётся при установке приложения,
+        которое его запрашивает, — если «Домашка» к тому моменту уже стоит
+        (порядок установки, см. README «Связка с JARVIS»).
+    -->
+    <permission
+        android:name="by.semya.domashka.permission.CHITAT_DNEVNIK"
+        android:label="Чтение дневника «Домашки»"
+        android:protectionLevel="normal" />
+
+    <!-- Облачная модель и проверка обновлений -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Включён ли VPN — для понятного текста, когда schools.by через него не отвечает -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Маршрут домой от места, где ребёнок (экран «Домой»); только пока экран открыт -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!--
+        Отслеживание (сборка 34): телефон ребёнка отправляет место службой переднего плана (уведомление видно
+        всё время), в том числе после перезагрузки — для этого место «всегда»; телефон родителя проверяет места
+        и присылает уведомления.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Место ребёнка: будильник и удержание процессора на время проверки, иначе спящий телефон не включал место (сборка 66) -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- Чтение вслух, ответы и вопросы голосом -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Кнопка «Обновить приложение»: открыть системный установщик -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!--
+        CAMERA намеренно НЕ объявлено. Фото страницы — через системную камеру
+        (ActivityResultContracts.TakePicture + FileProvider), ей разрешение не
+        нужно. Объявленное, но не выданное CAMERA ломает этот путь:
+        ACTION_IMAGE_CAPTURE тогда бросает SecurityException.
+    -->
+
+    <!--
+        Видимость пакетов (Android 11+): без этих запросов SpeechRecognizer и
+        TextToSpeech не видят системные службы распознавания и синтеза.
+        Источник: developer.android.com/training/package-visibility/use-cases
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- Проверить, есть ли на телефоне приложение камеры -->
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
+    <!--
+        allowBackup=false: данные ребёнка, история и ключ службы не уходят в
+        резервную копию Google; к тому же ключ, зашифрованный Keystore этого
+        телефона, после восстановления на другом всё равно не расшифруется.
+        Правила исключают всё и из переноса «телефон на телефон»:
+        dataExtractionRules — Android 12+, fullBackupContent — до Android 11.
+    -->
+    <application
+        android:name=".DomashkaApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.Domashka">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!--
+                Глубокая ссылка domashka://dnevnik[?predmet=math][&proverka=1] —
+                ею «Домашку» открывает JARVIS (core/diary/DiaryLink). Разбор
+                ссылки и переход на экран — MainActivity. BROWSABLE нет: JARVIS шлёт
+                явный интент с пакетом, а страницы в браузере «Домашку» открывать не должны.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:host="dnevnik"
+                    android:scheme="domashka" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Файлы наружу: фото страницы для камеры (cache/foto/) и скачанная
+            сборка для установщика (cache/obnovlenie/). Наружу не открыт.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <service
+            android:name=".mesto.MestoService"
+            android:exported="false"
+            android:foregroundServiceType="location|dataSync" />
+
+        <receiver
+            android:name=".mesto.MestoAlarm$Receiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".mesto.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            Задания дневника для JARVIS: content://by.semya.domashka.dnevnik/zadaniya,
+            записи на сегодня и вперёд. Только чтение: writePermission не
+            задано, а insert/update/delete поставщик отклоняет.
+        -->
+        <provider
+            android:name=".storage.DiaryContentProvider"
+            android:authorities="by.semya.domashka.dnevnik"
+            android:exported="true"
+            android:readPermission="by.semya.domashka.permission.CHITAT_DNEVNIK" />
+    </application>
+</manifest>

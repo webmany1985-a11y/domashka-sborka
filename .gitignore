@@ -1,0 +1,21 @@
+# Сборка Gradle
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Ключи подписи — только в секретах GitHub, никогда в репозитории
+*.jks
+*.keystore
+*.p12
+
+# Готовые APK — их место в выпусках, а не в коде
+*.apk
+*.aab
+
+# Node (раздача воркером)
+node_modules/

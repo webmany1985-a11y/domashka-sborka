@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
+ <description>
+  <title-info>
+   <genre>child_prose</genre>
+   <author><first-name>Анна</first-name><middle-name>Ивановна</middle-name><last-name>Лесная</last-name></author>
+   <book-title>Лесные истории</book-title>
+   <annotation><p>Сборник коротких рассказов.</p></annotation>
+   <lang>ru</lang>
+  </title-info>
+  <document-info><author><nickname>scanner</nickname></author></document-info>
+ </description>
+ <body>
+  <section>
+   <title><p>Ёжик</p></title>
+   <p>Утром ёжик вышел из норы.<a l:href="#n1" type="note">[1]</a> Роса блестела на траве.</p>
+   <p>— Куда ты идёшь? — спросила мышка.</p>
+   <p>— За грибами, — ответил ёжик.</p>
+  </section>
+  <section>
+   <title><p>Белка</p></title>
+   <epigraph><p>Кто рано встаёт, тому бог подаёт.</p></epigraph>
+   <p>Белка собирала орехи и складывала их в дупло.</p>
+   <poem>
+    <title><p>Белкина песенка</p></title>
+    <stanza><v>Прыг да скок,</v><v>Орех в роток.</v></stanza>
+   </poem>
+  </section>
+  <section>
+   <title><p>Часть третья</p></title>
+   <section>
+    <title><p>Лиса</p></title>
+    <p>Лиса вышла на опушку и огляделась.</p>
+   </section>
+  </section>
+ </body>
+ <body name="notes">
+  <section id="n1"><title><p>1</p></title><p>Сноска, которой нет в тексте книги.</p></section>
+ </body>
+</FictionBook>

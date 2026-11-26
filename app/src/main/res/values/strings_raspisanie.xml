@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Задача 2026-10-22-domashka-raspisanie-uchebniki: расписание, классы учебников, переход к странице задания. -->
+<resources>
+    <string name="home_schedule">Расписание</string>
+    <string name="schedule_open">Расписание уроков</string>
+    <string name="schedule_title">Расписание</string>
+    <string name="schedule_title_pupil">Расписание: %1$s</string>
+    <string name="schedule_tab_today">Сегодня</string>
+    <string name="schedule_tab_week">Неделя</string>
+    <string name="schedule_tab_bells">Звонки</string>
+    <string name="schedule_loading">Загружаю расписание…</string>
+    <string name="schedule_load_failed">Не удалось прочитать расписание. Попробуйте ещё раз.</string>
+    <string name="schedule_syncing">Загружаю из schools.by…</string>
+    <string name="schedule_sync_result">Загружено уроков: %1$d.</string>
+    <string name="schedule_sync_failed">Не удалось загрузить расписание из schools.by.</string>
+    <string name="schedule_empty_sync">Расписание ещё не загружено. Нажмите «Обновить из schools.by».</string>
+    <string name="schedule_empty">Расписание ещё не загружено. Впишите логин и пароль schools.by в профиле ученика.</string>
+    <string name="schedule_today_mark">сегодня</string>
+    <string name="schedule_no_lessons">Уроков не загружено</string>
+    <string name="schedule_day_off">Выходной</string>
+    <string name="schedule_homework">Задано: %1$s</string>
+    <string name="schedule_bells_title">Начало уроков</string>
+    <string name="schedule_bells_empty">Время уроков ещё не загружено.</string>
+    <string name="schedule_bell_lesson">%1$d урок</string>
+    <string name="schedule_bells_note">По загруженным урокам — время начала урока. Время окончания schools.by отдаёт отдельным запросом; он будет подключён после записи обмена.</string>
+
+    <string name="library_grade">%1$d класс</string>
+    <string name="library_grade_unknown">Класс не указан</string>
+    <string name="library_grade_title">Класс учебника</string>
+    <string name="library_grade_auto">Определять по названию</string>
+    <string name="library_grade_failed">Не удалось сохранить класс учебника.</string>
+    <string name="library_only_pupil">Для: %1$s, %2$d класс</string>
+    <string name="library_all_books">Все книги</string>
+    <string name="library_none_for_pupil">Для этого класса учебников нет. Нажмите «Все книги» или «Найти учебник».</string>
+
+    <string name="pages_task_note">Задано — %1$s</string>
+    <string name="pages_check_task">Проверить задание</string>
+    <string name="schedule_bells">Расписание звонков</string>
+    <string name="schedule_calendar">Расписание четвертей и каникул</string>
+    <string name="schedule_lessons">Расписание уроков</string>
+    <string name="schedule_subjects">Список всех учебных предметов</string>
+    <string name="schedule_col_lesson">Урок</string>
+    <string name="schedule_col_start">Время</string>
+    <string name="schedule_col_time">Время</string>
+    <string name="schedule_col_subject">Предмет</string>
+    <string name="schedule_days">%1$d дн.</string>
+    <string name="schedule_from_to">с %1$s по %2$s</string>
+    <string name="schedule_quarters_title">Расписание четвертей %1$s учебного года</string>
+    <string name="schedule_holidays_title">Расписание каникул %1$s учебного года</string>
+    <string name="schedule_calendar_unknown">Расписания четвертей на этот учебный год в приложении пока нет.</string>
+    <string name="schedule_source">Источник: %1$s</string>
+    <string name="schedule_lessons_week">По урокам недели %1$s – %2$s, загруженным из schools.by</string>
+    <string name="schedule_subjects_header">Учебные предметы</string>
+    <string name="schedule_subjects_note">По загруженным урокам. Преподавателей и уровень изучения schools.by отдаёт отдельным запросом — он будет подключён после записи обмена.</string>
+    <string name="diary_task_no_ref">В задании нет ни страницы, ни параграфа, ни номера упражнения — открыть в учебнике нечего.</string>
+    <string name="diary_task_no_book">Учебник «%1$s» не скачан. Скачайте его в «Учебниках».</string>
+    <string name="diary_task_no_book_grade">Учебник «%1$s» для %2$d класса не скачан. Скачайте его в «Учебниках» или укажите класс учебника.</string>
+    <string name="diary_task_not_found">В учебнике «%1$s» не нашлось: %2$s.</string>
+    <string name="diary_task_failed">Не удалось открыть учебник.</string>
+    <string name="diary_task_check_anyway">Проверить без учебника</string>
+    <string name="diary_preparing_book">Разбираю учебник по страницам — один раз, до минуты…</string>
+</resources>

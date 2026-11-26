@@ -1,0 +1,1 @@
+{"id":"gen-1","model":"google/gemma-4-26b-a4b-it:free","choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","content":"Привет, Иван!"}}],"usage":{"prompt_tokens":120,"completion_tokens":15,"prompt_tokens_details":{"cached_tokens":64}}}

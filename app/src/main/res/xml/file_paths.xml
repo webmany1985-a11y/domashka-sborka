@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Фото страницы: системная камера пишет сюда по ссылке FileProvider -->
+    <cache-path name="foto" path="foto/" />
+    <!-- Скачанная сборка для системного установщика -->
+    <cache-path name="obnovlenie" path="obnovlenie/" />
+    <!-- Журнал для «Поделиться»: один файл текстом -->
+    <cache-path name="zhurnal" path="zhurnal/" />
+    <!-- Файл урока из e-schools: скачан и открывается приложением телефона -->
+    <cache-path name="vlozheniya" path="vlozheniya/" />
+</paths>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Запись обмена с e-schools (задача 2026-10-22-domashka-ocenki). -->
+<resources>
+    <string name="parent_recorder">Записать обмен с e-schools</string>
+    <string name="recorder_title">Обмен с e-schools</string>
+    <string name="recorder_hint">Войдите на сайт и откройте дневник. Разделы открывать не обязательно: приложение само найдёт их адреса в коде сайта. Затем — «Записать в журнал». Ученик: %1$s.</string>
+    <string name="recorder_desktop">Полная версия сайта</string>
+    <string name="recorder_count">Поймано запросов сайта: %1$d</string>
+    <string name="recorder_save">Записать в журнал</string>
+    <string name="recorder_saving">Записываю…</string>
+    <string name="recorder_saved">Записано ответов: %1$d, адресов разделов из кода сайта: %2$d. Откройте «Журнал» и нажмите «Отправить разработчику».</string>
+    <string name="recorder_no_token">Нет входа в schools.by для этого ученика: впишите логин и пароль в «Ученики» и нажмите «Обновить из schools.by» в дневнике.</string>
+    <string name="recorder_failed_type">Не удалось записать ответы сайта (%1$s). Подробности — в «Журнале»: отправьте его разработчику.</string>
+    <string name="recorder_failed">Не удалось записать ответы сайта.</string>
+</resources>

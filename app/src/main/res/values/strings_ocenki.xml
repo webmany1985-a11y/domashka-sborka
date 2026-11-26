@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Задача 2026-10-22-domashka-ocenki: оценки по предметам, средняя за четверть и год. -->
+<resources>
+    <string name="home_grades">Оценки</string>
+    <string name="grades_title">Оценки</string>
+    <string name="grades_title_pupil">Оценки: %1$s</string>
+    <string name="grades_quarter">%1$s четверть</string>
+    <string name="grades_year">Год</string>
+    <string name="grades_avg_quarter">Средний балл за %1$s четверть</string>
+    <string name="grades_avg_year">Средний балл за год</string>
+    <string name="grades_avg_of_quarters">Среднее четвертных</string>
+    <string name="grades_avg_short">средний %1$s</string>
+    <string name="grades_no_numeric">без отметок в баллах</string>
+    <string name="grades_loading">Загружаю оценки…</string>
+    <string name="grades_load_failed">Не удалось прочитать оценки. Попробуйте ещё раз.</string>
+    <string name="grades_empty_sync">Оценок за этот период нет. Нажмите «Загрузить оценки…».</string>
+    <string name="grades_empty">Оценок за этот период нет. Впишите логин и пароль schools.by в профиле ученика.</string>
+    <string name="grades_sync_quarter">Загрузить оценки за четверть из schools.by</string>
+    <string name="grades_sync_year">Загрузить оценки за год из schools.by</string>
+    <string name="grades_sync_progress">Загружаю неделю %1$d из %2$d…</string>
+    <string name="grades_sync_done">Загружено недель: %1$d, уроков: %2$d.</string>
+    <string name="grades_sync_failed">Не удалось загрузить оценки из schools.by.</string>
+    <string name="grades_sync_future">Эта четверть ещё не началась.</string>
+    <string name="grades_note">Средний балл — среднее арифметическое отметок в баллах (1–10) по загруженным неделям; «зачтено», «н» и другие пометки в него не входят. Итоговую отметку за четверть и год выставляет школа.</string>
+    <string name="diary_tab_current">Текущие уроки</string>
+    <string name="diary_tab_final">Итоговые отметки</string>
+</resources>

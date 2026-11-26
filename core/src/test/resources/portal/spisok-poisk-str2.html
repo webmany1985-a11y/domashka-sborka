@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html>
+    <head>
+        <title>E-padruchnik</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="author" content="Suvit Aliaksandr | Сувит Александр">
+	<meta name="description" content="Электронные учебники, НИО, Национальный институт образования, Сувит Александр">
+        
+	<link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="css/bootstrap-select.min.css">
+	<link rel="stylesheet" type="text/css" href="css/switch.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
+
+	<script type="text/javascript" src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
+	<script type="text/javascript" src="js/bootstrap-select.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/elib.js"></script>
+
+    </head>
+    <body>
+
+
+<div class="container">
+<div class="alert alert-success" style="text-align:center">
+<a href="#" id="wmsg" class="close">&times;</a>
+<b>Уважаемые посетители национального образовательного портала!<br>В настоящее время для скачивания электронных версий учебников рекомендуется использовать браузеры: Opera, Chrome, FireFox, IE11.</b>
+</div>
+<div class="ovwlgd"><legend>Список учебников по запросу: пособие</legend></div>
+<div class="ovwbtn">
+<ul class="pagination" style="margin:0px">
+<input id="search-box" type="text" class="form-control" placeholder="Поиск по названию и автору" style="width:340px;text-align:right;float:right;margin-right:5px">
+</div>
+<form id="mainform" class="form-horizontal" role="form" method="post" action="" enctype="multipart/form-data">
+<input type="hidden" id="query" name="query" value="пособие">
+ <input type="hidden" id="char" name="char" value=""><center><ul id="letters-panel" class="pagination"> <li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Ч">Ч</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Б">Б</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву А">А</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Ф">Ф</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Г">Г</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву П">П</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Н">Н</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву О">О</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Х">Х</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву І">І</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву И">И</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву С">С</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву В">В</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву К">К</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Л">Л</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Т">Т</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву М">М</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Р">Р</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву Д">Д</a></li><li><a id="chr" href="" data-toggle="tooltip" title="Вывести учебники на букву З">З</a></li> </ul>
+</center><hr class="liniya">
+    <div id="book"></div>
+    <table id="booklist" class="table table-striped" style="border:1px solid;border-color:#cfcfcf">
+        <tr id="filterrow">
+	
+<th style="width:50px">
+<div data-toggle="tooltip" title="Отфильтровать по ступени обучения">
+<select class="selectpicker form-control" id="category" name="category" title="Ступень" data-header="Ступень" data-width="auto">
+<option value="1" selected>I (1-4кл.)</option>
+<option value="2" >II (5-9кл.)</option>
+<option value="3" >III (10-11кл.)</option>
+<option value=""  disabled style="display:none"></option>
+</select>
+</div>
+</th>
+
+<th style="width:50px;text-align:center">
+<div data-toggle="tooltip" title="Отфильтровать по классу обучения">
+<select class="selectpicker form-control" id="class" name="class" title="Класс" data-header="Класс" data-width="auto">
+<option value="0">0</option><option value="1">1</option><option value="2"selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value=""  disabled style="display:none"></option>
+</select>
+</div>
+</th>
+
+<th style="width:50px;text-align:center">
+<div data-toggle="tooltip" title="Отфильтровать по году издания">
+<select class="selectpicker form-control" id="year" name="year" title="Год" data-header="Год" data-width="auto">
+<option value="" ></option><option value="2015" >2015</option><option value="2016" >2016</option><option value="2017" >2017</option><option value="2018" >2018</option><option value="2019" >2019</option><option value="2020" >2020</option><option value="2021" >2021</option><option value="2022" >2022</option><option value="2023" >2023</option><option value="2024" >2024</option><option value="2025" >2025</option><option value="2026" >2026</option><option value="" selected disabled style="display:none"></option>
+</select>
+</div>
+</th>
+
+<th style="width:50px">
+<div data-toggle="tooltip" title="Отфильтровать по языку обучения">
+<select class="selectpicker form-control" id="lang" name="lang" title="Язык обучения" data-header="Язык обучения" data-width="auto">
+<option value="1" >Русский</option>
+<option value="2" >Белорусский</option>
+<option value="3" >Русский и белорусский</option>
+<option value="" selected disabled style="display:none"></option>
+</select>
+</div>
+</th>
+
+<th ><input type="text" class="form-control" value="Названия учебников по запросу: пособие" readonly style="background-color:#fff;cursor:default">
+</th>
+
+<th style="width:30px"><a href="" id="btn-clear" class="btn btn-default" style="" data-toggle="tooltip" title="Очистить фильтр">X</a></th>
+
+        </tr>
+        <tr id="captionrow"><th>Ступень</th><th>Класс</th><th>Год</th><th>Язык обучения</th><th colspan="2">Название</th></tr>
+            <tr book-id="1006">
+	            <td>
+		I (1-4кл.)	    </td>
+            <td align="center"><font size=+1>2</font></td>
+	    <td align="center">2022</td>
+	    <td>Русский</td>
+            <td colspan="2"><b>Русский язык: учебное пособие. Ч.2</b><br>Гулецкая, Е. А., Федорович, Г. М.</td>
+        </tr>
+                <tr book-id="649">
+	            <td>
+		I (1-4кл.)	    </td>
+            <td align="center"><font size=+1>2</font></td>
+	    <td align="center">2018</td>
+	    <td>Русский</td>
+            <td colspan="2"><b>Трудовое обучение: учебное пособие</b><br>Юрченко, Н. А., Журба, А. Ф.</td>
+        </tr>
+                <tr book-id="1073">
+	            <td>
+		I (1-4кл.)	    </td>
+            <td align="center"><font size=+1>2</font></td>
+	    <td align="center">2024</td>
+	    <td>Русский</td>
+            <td colspan="2"><b>Человек и мир: учебное пособие</b><br>Трафимова Г.В., Трафимов С.А. </td>
+        </tr>
+            </table>
+
+<div class="divcol" style="text-align:center">
+<input type="hidden" id="page-nav" name="page-nav" value="1">
+<ul class="pagination" style="margin:0px">
+
+        <li><a id="btn-first" href="" class="prevnext" data-toggle="tooltip" title="В начало списка">|←</a></li>
+      <li><a id="btn-prev" href="" class="prevnext">←</a></li>
+    <li><a href="" class="btnpage">
+  11...13 из 13</a></li>
+  </ul>
+</div>
+
+<input type="hidden" id="mode" name="mode" value="none">
+</form>
+﻿<center><div id=copyright>© 2015-2026 ГУО «АКАДЕМИЯ ОБРАЗОВАНИЯ»</div></center>
+			</div>
+    </body>
+</html>

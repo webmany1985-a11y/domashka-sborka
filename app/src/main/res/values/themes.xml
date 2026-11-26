@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Оформление задаёт Compose; системной теме достаточно убрать ActionBar -->
+    <style name="Theme.Domashka" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#060914</item>
+    </style>
+</resources>

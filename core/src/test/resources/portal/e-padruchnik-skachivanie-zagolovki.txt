@@ -1,0 +1,16 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/1.1 200 OK
+Server: nginx
+Date: Tue, 06 Oct 2026 15:48:59 GMT
+Content-Type: application/octet-stream
+Content-Length: 7860887
+Connection: keep-alive
+Content-Description: File Transfer
+Content-Disposition: attachment; filename=lit_chtenie_2k_ch1_Voropaeva_rus_2022.pdf
+Content-Transfer-Encoding: binary
+Expires: 0
+Cache-Control: must-revalidate
+Pragma: public
+Strict-Transport-Security: max-age=31536000;
+

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Дневник-неделя -->
+    <string name="diary_title_pupil">Дневник: %1$s</string>
+    <string name="diary_pupil_switch">Чей дневник</string>
+    <string name="diary_week_prev">Предыдущая неделя</string>
+    <string name="diary_week_next">Следующая неделя</string>
+    <string name="diary_week_this">Эта неделя</string>
+    <string name="diary_week_today">сегодня</string>
+    <string name="diary_week_empty_day">Записей нет</string>
+    <string name="diary_lesson_no_homework">Задания нет</string>
+    <string name="diary_lesson_more">Действия с записью: изменить, удалить, отметить</string>
+    <string name="diary_lesson_open_check">Проверить задание</string>
+    <string name="diary_lesson_open_card">Открыть запись</string>
+    <string name="diary_lesson_mark_desc">Отметка: %1$s</string>
+    <string name="diary_lesson_number_desc">%1$s-й урок</string>
+    <string name="diary_card_mark">Отметка: %1$s</string>
+    <string name="diary_card_lesson">%1$s-й урок</string>
+    <string name="diary_card_time">начало в %1$s</string>
+    <string name="diary_form_lesson">№ урока (необязательно)</string>
+    <string name="diary_form_time">Время начала, например 8:30 (необязательно)</string>
+    <string name="diary_form_bad_lesson">№ урока — число от 1 до 15</string>
+    <string name="diary_sync">Обновить из schools.by</string>
+    <string name="diary_sync_holiday">На эту неделю в дневнике schools.by учёбы нет — каникулы.</string>
+    <string name="diary_sync_result">Из schools.by получено уроков: %1$d. Добавлено записей %2$d, обновлено %3$d.</string>
+    <string name="diary_form_bad_time">Время впишите так: 8:30</string>
+
+    <!-- Ученики -->
+    <string name="home_pupils_label">Кто занимается</string>
+    <string name="parent_pupils">Ученики</string>
+    <string name="pupils_title">Ученики</string>
+    <string name="pupils_add">Добавить ученика</string>
+    <string name="pupils_new_title">Новый ученик</string>
+    <string name="pupils_edit_title">Ученик</string>
+    <string name="pupils_hint">У каждого ученика свой дневник и своя история заданий. Модель обращается к ребёнку по имени выбранного ученика.</string>
+    <string name="pupils_name">Имя</string>
+    <string name="pupils_class">Класс, например 3 «Б»</string>
+    <string name="pupils_login">Логин на schools.by</string>
+    <string name="pupils_password">Пароль на schools.by</string>
+    <string name="pupils_password_saved">Пароль сохранён. Оставьте поле пустым, чтобы не менять.</string>
+    <string name="pupils_password_none">Пароль не задан. Он хранится на телефоне в зашифрованном виде.</string>
+    <string name="pupils_row_password_saved">пароль сохранён</string>
+    <string name="pupils_row_password_none">пароль не задан</string>
+    <string name="pupils_row_login">логин: %1$s</string>
+    <string name="pupils_row_no_login">логин не задан</string>
+    <string name="pupils_selected">Выбран сейчас</string>
+    <string name="pupils_select">Выбрать</string>
+    <string name="pupils_edit">Изменить</string>
+    <string name="pupils_save">Сохранить</string>
+    <string name="pupils_cancel">Отмена</string>
+    <string name="pupils_delete">Удалить</string>
+    <string name="pupils_need_name">Впишите имя ученика</string>
+    <string name="pupils_saved">Сохранено</string>
+    <string name="pupils_password_failed">Ученик записан, но пароль сохранить не удалось. Попробуйте ещё раз.</string>
+    <string name="pupils_last_cannot_delete">Единственного ученика удалить нельзя</string>
+    <string name="pupils_delete_title">Удалить ученика?</string>
+    <string name="pupils_delete_text">Ученик и его пароль на schools.by будут убраны из списка. Записи его дневника и истории останутся в памяти телефона, но показываться не будут.</string>
+    <string name="pupils_close">Закрыть</string>
+</resources>

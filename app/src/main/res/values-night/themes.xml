@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тёмная тема: фон окна под цвет Compose, чтобы при запуске не мигал светлый -->
+    <style name="Theme.Domashka" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1B1B18</item>
+    </style>
+</resources>

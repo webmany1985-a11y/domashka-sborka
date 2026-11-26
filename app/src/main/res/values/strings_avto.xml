@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Обновление при открытии приложения (задача 2026-10-22-domashka-avtoobnovlenie). -->
+<resources>
+    <string name="auto_running">Обновляю дневник и учебники из schools.by…</string>
+    <string name="auto_changes_title">Новое в дневнике:</string>
+    <string name="auto_line_mark">%1$s — отметка по предмету «%2$s»: %3$s</string>
+    <string name="auto_line_homework">%1$s — задание по предмету «%2$s»: %3$s</string>
+</resources>
