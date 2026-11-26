@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MestoTest {
-    private val home = Point(53.700000, 27.400000) // Примерная, 1
+    private val home = Point(53.771826, 27.341464) // Примерная, 1
     private val school = Point(53.858400, 27.487800)
     private val rules = WatchRules(home, school, afterLessonsMin = 60, staleMin = 20)
     private val day = LocalDate.of(2026, 10, 29)
@@ -30,7 +30,7 @@ class MestoTest {
         assertEquals("deti/Иван.json", MestoJson.path(" Иван "))
         assertEquals(home, MestoJson.parsePoint(MestoJson.formatPoint(home)))
         assertNull(MestoJson.parsePoint("95,1"))
-        // Приморская — Студенческая деревня ≈ 13,6 км
+        // Примерная — школа ≈ 13,6 км
         assertEquals(13_600.0, Geo.distanceM(home, school), 300.0)
         assertEquals("2,3 км", Geo.describe(2_340.0))
         assertEquals("140 м", Geo.describe(147.0))
@@ -127,7 +127,7 @@ class MestoTest {
         assertEquals(emptyList<Mesto>(), repo.readAll())
         assertTrue(repo.put(at(home)))
         assertTrue(repo.put(at(school, 2)))
-        assertTrue("путь кириллицей кодируется", calls.any { it.contains("/contents/deti/%D0%9C%D0%B0%D1%80%D0%BA.json") })
+        assertTrue("путь кириллицей кодируется", calls.any { it.contains("/contents/deti/%D0%98%D0%B2%D0%B0%D0%BD.json") })
         // другой телефон переписал файл — sha устарел: перечитать и записать
         files["deti/Иван.json"] = "chuzhoj" to files["deti/Иван.json"]!!.second
         assertTrue(repo.put(at(home, 3)))

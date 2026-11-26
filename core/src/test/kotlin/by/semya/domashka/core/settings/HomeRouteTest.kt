@@ -8,7 +8,7 @@ class HomeRouteTest {
     @Test fun yandexTransitRouteToAddress() {
         // Ссылка того же вида открыла на телефоне маршрут «Моё местоположение → Примерная улица, 5» (29.10.2026)
         assertEquals(
-            "https://yandex.by/maps/?rtext=~%D0%9F%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D1%8F%205&rtt=mt",
+            "https://yandex.by/maps/?rtext=~%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%BD%D0%B0%D1%8F%205&rtt=mt",
             HomeRoute.yandexUrl("  Примерная 5 "),
         )
         assertNull(HomeRoute.yandexUrl("   "))
